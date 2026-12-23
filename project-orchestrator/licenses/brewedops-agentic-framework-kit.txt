@@ -1,0 +1,33 @@
+These files come from the BrewedOps Agentic Framework kit
+(https://github.com/brewed-ops/agentic-framework-kit), some with changes:
+  scripts/   preflight-deploy.mjs (PHP test commands added), write-version.mjs, scan.mjs, review.mjs
+  assets/ci/ ci.yml, ci-python.yml, relock.yml, check-node-pin.mjs
+  references/ hosts.md, migrations.md, secrets.md, review-runner.md, file-rules.md
+  Adapted text: references/build-loop.md, assets/reviewer.agent.md, assets/AGENTS.template.md,
+  "Going live" in deployment.md, and the extra tables in stacks.md.
+
+references/file-rules.md was in turn adapted from alibaba/open-code-review
+(https://github.com/alibaba/open-code-review), Apache License 2.0: see apache-2.0.txt.
+It was changed by BrewedOps (trimmed) and again here (PHP, Blade and AI rules added).
+
+MIT License
+
+Copyright (c) 2026 BrewedOps (Kenneth Villar)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

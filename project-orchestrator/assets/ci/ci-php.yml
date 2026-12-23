@@ -1,0 +1,49 @@
+name: CI
+
+# PHP and Laravel. Every push to main and every pull request, on a clean Linux machine.
+# CI never deploys. A green run means the style check and tests RAN.
+# preflight-deploy.mjs looks for the workflow name "CI", so keep it.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Style, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.4' # match the host
+          extensions: pdo_pgsql, redis
+          coverage: none
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer audit
+      - run: npm ci
+      # Built before the tests: pages that use Vite fail to render without it.
+      - run: npm run build
+      - name: Style
+        run: vendor/bin/pint --test
+      # Needs a test database. If the access rules rely on Postgres, add a postgres service here;
+      # SQLite cannot test row-level security.
+      - name: Test
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test
