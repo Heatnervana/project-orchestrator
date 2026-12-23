@@ -56,7 +56,8 @@ dt{font-weight:700}dd{margin:.2rem 0 0}
 .part{padding-top:clamp(4rem,8vw,6.500rem)}
 .part>p,.tint h2+p,.lead{margin-top:.8rem}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem 4rem;align-items:start}
-.pick{border:0;margin:1.250rem 0 0;padding:0;display:grid;gap:.6rem}.pick label{display:flex;gap:.6rem;align-items:baseline;cursor:pointer}.pick input{accent-color:var(--you);width:1.1rem;height:1.1rem;flex:none;transform:translateY(.15rem)}
+.copy pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.later p{margin:0 0 .5rem}.later .copy{margin-bottom:1.250rem}
 td code{font:.95rem Consolas,Menlo,monospace}
 .steps{margin:0;padding:0;list-style:none;counter-reset:s}
 .steps>li{counter-increment:s;padding-left:3rem;position:relative}
@@ -164,20 +165,20 @@ footer p+p{margin-top:.8rem}
 </section>
 
 <section class="part wrap split" id="install" aria-labelledby="h-install">
-<div><h2 id="h-install">Install it</h2><p class="lead">You do this once per computer. Pick your AI tool, and the steps will match it.</p>
-<fieldset class="pick"><legend class="sr">Your AI tool</legend><label><input type="radio" name="tool" value=".claude" checked> Claude Code</label><label><input type="radio" name="tool" value=".agents"> Codex, Cursor, Gemini, Copilot, Antigravity or OpenCode</label></fieldset>
-<p class="lead">Cursor and OpenCode read both folders. Install it in only one, or you will see it twice.</p></div>
+<div><h2 id="h-install">Install it</h2><p class="lead">You do this once per computer. You need Git and Node.js 18 or newer, both free.</p>
+<p class="lead">The installer never deletes your files. If you already had a copy, it keeps the old one so you can go back.</p></div>
 <ol class="steps">
-<li><h3>Ask your AI to do it</h3><p>The easy way. Paste this into a session.</p><div class="copy"><pre id="ask" tabindex="0"><code>Get https://github.com/Heatnervana/project-orchestrator and copy its inner project-orchestrator folder into my ~/.claude/skills folder. Show me what you will do first.</code></pre><button data-copy="ask" aria-label="Copy the install request">Copy</button></div>
-<details><summary>Or install it by hand on Windows</summary><p>In PowerShell. You need Git.</p><div class="copy"><pre id="ps" tabindex="0"><code>git clone https://github.com/Heatnervana/project-orchestrator
-New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force project-orchestrator\project-orchestrator "$HOME\.claude\skills\"</code></pre><button data-copy="ps" aria-label="Copy the Windows commands">Copy</button></div></details>
-<details><summary>Or install it by hand on Mac or Linux</summary><p>In a terminal. You need Git.</p><div class="copy"><pre id="sh" tabindex="0"><code>git clone https://github.com/Heatnervana/project-orchestrator
-mkdir -p ~/.claude/skills
-cp -R project-orchestrator/project-orchestrator ~/.claude/skills/</code></pre><button data-copy="sh" aria-label="Copy the Mac and Linux commands">Copy</button></div></details></li>
+<li><h3>Ask your AI to do it</h3><p>The easy way. Paste this into a session.</p><div class="copy"><pre id="ask" tabindex="0"><code>Clone https://github.com/Heatnervana/project-orchestrator into my home folder with git. Read its install.mjs and tell me what it will do. When I say yes, run: node install.mjs install --tool &lt;the AI tool you are: claude, codex, cursor, gemini, antigravity, copilot or opencode&gt;</code></pre><button data-copy="ask" aria-label="Copy the install request">Copy</button></div>
+<details><summary>Or do it yourself</summary><p>Paste this into PowerShell on Windows, or a terminal on Mac or Linux. It asks which AI tool you use.</p><div class="copy"><pre id="get" tabindex="0"><code>cd ~
+git clone https://github.com/Heatnervana/project-orchestrator
+node project-orchestrator/install.mjs</code></pre><button data-copy="get" aria-label="Copy the install commands">Copy</button></div></details></li>
 <li><h3>Start a new session</h3><p>Your AI looks for skills when a session starts. Ask “Do you have the project-orchestrator skill?” to be sure.</p></li>
 <li><h3>Open an empty folder and say your idea</h3><p>Use one folder for each project. The plan is saved there, so you can close it and come back later, even with a different AI tool.</p></li>
 </ol>
+<div><h3>Update or undo later</h3><p class="lead">Keep the downloaded folder. It does both.</p></div>
+<div class="later"><p>Get the newest version:</p><div class="copy"><pre id="upd" tabindex="0"><code>cd ~
+node project-orchestrator/install.mjs update</code></pre><button data-copy="upd" aria-label="Copy the update command">Copy</button></div><p>Go back to what you had before the last install or update:</p><div class="copy"><pre id="und" tabindex="0"><code>cd ~
+node project-orchestrator/install.mjs undo</code></pre><button data-copy="und" aria-label="Copy the undo command">Copy</button></div></div>
 </section>
 
 <section class="part wrap" id="tools" aria-labelledby="h-tools">
@@ -249,9 +250,6 @@ cp -R project-orchestrator/project-orchestrator ~/.claude/skills/</code></pre><b
  tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i,'click')});
   t.addEventListener('keydown',function(e){var k={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:7}[e.key];if(k===undefined)return;e.preventDefault();show((k+8)%8,'tab')})});
  document.querySelectorAll('[data-next]').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.next,'panel')})});
- var pick=[].slice.call(document.querySelectorAll('[name=tool]')),texts=['ask','ps','sh'].map(function(id){var c=document.querySelector('#'+id+' code');return [c,c.textContent]});
- function choose(){var f=pick.filter(function(r){return r.checked})[0].value;texts.forEach(function(t){t[0].textContent=t[1].split('.claude').join(f)})}
- pick.forEach(function(r){r.addEventListener('change',choose)});choose();
  show(0);
  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
   var el=document.getElementById(b.dataset.copy),text=el.textContent;

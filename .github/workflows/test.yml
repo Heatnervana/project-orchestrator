@@ -1,0 +1,50 @@
+name: Tests
+
+# Runs every test on Linux, Windows and Mac each time something is pushed.
+# It only reads the repo: it holds no secrets and publishes nothing.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }}, Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [24]
+        include:
+          - os: ubuntu-latest
+            node: 18 # the oldest version the README promises
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Run all tests
+        run: node --test tests/*.test.mjs
+      - name: Install, then undo, in a real home folder
+        run: |
+          node install.mjs install --tool all
+          test -f ~/.claude/skills/project-orchestrator/SKILL.md
+          test -f ~/.agents/skills/project-orchestrator/SKILL.md
+          node install.mjs undo
+          test ! -e ~/.claude/skills/project-orchestrator
+          test ! -e ~/.agents/skills/project-orchestrator
