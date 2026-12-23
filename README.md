@@ -12,6 +12,8 @@ A Claude skill that takes a software project from an idea to a launch that has b
 
 Small projects get a short plan. It does not add tools a project does not need.
 
+For a guided tour, download this repo and open `docs/index.html` in your browser. It shows each phase, how to install the skill and what to say to it.
+
 ## Install
 **Claude Code:** copy the inner `project-orchestrator` folder (the one with `SKILL.md` in it) into your skills folder, then start a new session.
 - Windows: `C:\Users\<you>\.claude\skills\`

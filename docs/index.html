@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Orchestrator, a skill for Claude</title>
+<meta name="description" content="A Claude skill that plans and builds a whole app with you, from idea to launch. What it does, how to install it and how to use it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 14 44 34'%3E%3Cpath d='M31 41a19 19 0 0 1 38 0c-3-9-10-13.500-19-13.500S34 32 31 41Z' fill='%23b4163c'/%3E%3Ccircle cx='50' cy='38.500' r='3.700' fill='%23b4163c'/%3E%3C/svg%3E">
+<style>
+:root{--cover:#f4cb4c;--paper:#fff;--ink:#1e2a44;--soft:#4b5670;--line:#b3bccd;--wash:#eff3f9;--you:#b4163c;--ck:#0b6b58;
+--head:"Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L","Noto Serif",Georgia,serif;
+--body:Optima,Candara,"Noto Sans","Gill Sans",Ubuntu,sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.55 var(--body);font-variant-numeric:lining-nums}
+.wrap{width:min(70rem,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.75rem,1.3rem + 1.8vw,2.5rem)}
+h3{font-size:1.3rem}
+p{margin:0;max-width:38rem}
+a{color:inherit;text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--you);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-you{color:var(--you)}.c-ck{color:var(--ck)}
+/* cover */
+.cover{background:var(--cover);padding:1.25rem 0 3rem}
+.cover nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;align-items:baseline;border-bottom:3px double var(--ink);padding-bottom:.9rem;margin-bottom:clamp(2rem,5vw,3.500rem)}
+.cover nav strong{font-family:var(--head);font-size:1.2rem;margin-right:auto}
+.cover h1{font-size:clamp(2.6rem,1.4rem + 5.400vw,5.250rem);line-height:1;letter-spacing:-.02em;max-width:22ch}
+.cover p{font-size:1.25rem;margin-top:1.500rem;max-width:40rem}
+/* score */
+.score{padding:2.500rem 0 0}
+.score-intro{display:flex;flex-wrap:wrap;gap:.75rem 3rem;align-items:end;justify-content:space-between;margin-bottom:1.500rem}
+.score-intro p{max-width:33rem}
+.hold{height:.95em;width:auto;color:var(--you);vertical-align:-.08em}
+.system{display:grid;grid-template-columns:4.500rem 1fr;border-right:5px solid var(--ink)}
+.lanes{display:grid;grid-template-rows:3.250rem repeat(3,64px);gap:0 0;align-items:center;font-family:var(--head);font-weight:700}
+.bars{display:grid;grid-template-columns:repeat(8,1fr)}
+.bar{appearance:none;font:inherit;color:inherit;background:none;border:0;border-left:1px solid var(--ink);padding:0;margin:0;cursor:pointer;display:grid;grid-template-rows:3.250rem repeat(3,64px);min-width:0;text-align:left}
+.bar:first-child{border-left-width:2px}
+.bar-name{font-size:1rem;line-height:1.15;padding:.35rem .5rem;align-self:end}
+.bar-name b{font-family:var(--head)}
+.staff{display:block;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='64'%3E%3Cpath d='M0 16.500h8M0 24.500h8M0 32.500h8M0 40.500h8M0 48.500h8' stroke='%23b3bccd'/%3E%3C/svg%3E") repeat-x;height:64px}
+.staff svg{display:block;height:64px;margin-inline:auto;max-width:100%}
+.staff.you{color:var(--you)}.staff.ck{color:var(--ck)}
+.bar:hover{background:var(--wash)}
+.bar[aria-selected=true]{background:var(--cover)}
+.phase{padding:1.750rem 0 0}
+.phase h3{font-size:1.6rem}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem 2.500rem;margin:1rem 0 1.500rem}
+dt{font-weight:700}dd{margin:.2rem 0 0}
+.go{font:700 1.05rem/1 var(--body);color:#fff;background:var(--ink);border:0;border-radius:99px;padding:.85rem 1.400rem;cursor:pointer}
+.go.yes{background:var(--you)}
+.go:hover{filter:brightness(1.18)}
+/* sections */
+.part{padding-top:clamp(4rem,8vw,6.500rem)}
+.part>p,.tint h2+p,.lead{margin-top:.8rem}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem 4rem;align-items:start}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps>li{counter-increment:s;padding-left:3rem;position:relative}
+.steps>li+li{margin-top:2.250rem}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:-.12em;font:700 1.9rem/1 var(--head);color:var(--you)}
+.steps p{margin-top:.35rem}
+.copy{display:flex;align-items:start;background:var(--wash);border-radius:6px;margin-top:.8rem;min-width:0}
+.copy pre{margin:0;padding:.9rem 1rem;flex:1;min-width:0;overflow-x:auto;font:.86rem/1.7 Consolas,Menlo,monospace}
+#ask code{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--body);font-size:1.08rem}
+.copy button{font:700 .95rem/1 var(--body);color:var(--ink);background:none;border:0;padding:1.150rem 1rem;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;min-width:5.200rem}
+details{margin-top:.9rem}summary{cursor:pointer;font-weight:700}
+.said{margin:2rem 0 0;padding:0;list-style:none}
+.said li{display:grid;grid-template-columns:6fr 5fr;gap:.25rem 3rem;padding:1.100rem 0;border-top:1px solid var(--line);align-items:baseline}
+.said q{font:italic 1.35rem/1.3 var(--head)}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:2.250rem 2rem;margin:2.250rem 0 0;padding:0;list-style:none;counter-reset:l}
+.loop li{counter-increment:l}
+.loop h3::before{content:counter(l) ". "}
+.loop .who{font-weight:700}
+.loop p{margin-top:.3rem}
+.tint{background:var(--wash);margin-top:clamp(4rem,8vw,6.500rem);padding:clamp(3.500rem,7vw,5.500rem) 0}
+.gate{display:grid;grid-template-columns:1fr 1fr;gap:1.500rem 4rem;margin:2.250rem 0 0}
+.gate dt{font:700 1.250rem/1.25 var(--head)}
+table{border-collapse:collapse;width:100%;margin-top:1.750rem}
+th,td{text-align:left;vertical-align:top;padding:.9rem 1.500rem .9rem 0;border-top:1px solid var(--line)}
+thead th{border:0;padding-block:0 .5rem}
+tbody th{font:700 1.250rem/1.3 var(--head)}
+ul.plain{margin:1rem 0 0;padding-left:1.200rem}ul.plain li+li{margin-top:.4rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem 4rem}
+footer{border-top:3px double var(--ink);margin-top:clamp(4rem,8vw,6.500rem);padding:2rem 0 3.500rem}
+footer p+p{margin-top:.8rem}
+@media (max-width:52rem){
+ .system{grid-template-columns:1fr;border-right:0;border-bottom:5px solid var(--ink)}
+ .lanes{grid-template-rows:none;grid-template-columns:7rem repeat(3,1fr);text-align:center;padding-bottom:.4rem}
+ .lanes .gap{display:block}
+ .bars{grid-template-columns:1fr}
+ .bar,.bar:first-child{grid-template-rows:none;grid-template-columns:7rem repeat(3,1fr);align-items:center;border-left:0;border-top:1px solid var(--ink)}
+ .bar-name{align-self:center}
+ .staff{border-left:1px solid var(--line)}
+ dl,.split,.two,.gate{grid-template-columns:minmax(0,1fr)}
+ .loop{grid-template-columns:1fr 1fr}
+ .said li{grid-template-columns:1fr}
+}
+@media (max-width:34rem){
+ .loop{grid-template-columns:1fr;gap:1.500rem}
+ .copy{flex-direction:column}.copy pre{width:100%}.copy button{padding-top:0}
+ thead{display:none}tr{display:block;border-top:1px solid var(--line);padding:.9rem 0}
+ th,td{display:block;border:0;padding:0 0 .35rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.go,.copy button{display:none}}
+</style>
+</head>
+<body>
+<header class="cover"><div class="wrap">
+<nav aria-label="On this page"><strong>Project Orchestrator</strong><a href="#install">Install</a><a href="#use">Use it</a><a href="#checks">What it checks</a><a href="https://github.com/Heatnervana/project-orchestrator">GitHub</a></nav>
+<h1>You conduct.<br>Claude builds the app.</h1>
+<p>Project Orchestrator is a skill for Claude. Tell it what you want to make, in plain words. It picks the tools, writes the plan and builds it in small checked pieces, from the first idea to a live app.</p>
+</div></header>
+<main>
+<section class="score wrap" aria-labelledby="how">
+<div class="score-intro"><h2 id="how">How a project plays out</h2><p>Read it like sheet music, from phase 1 to 8. At every <svg class="hold" viewBox="28 18 44 26" role="img" aria-label="hold symbol"><path d="M31 41a19 19 0 0 1 38 0c-3-9-10-13.500-19-13.500S34 32 31 41Z" fill="currentColor"/><circle cx="50" cy="38.500" r="3.700" fill="currentColor"/></svg> Claude stops and waits for your yes. Pick a phase to see what happens in it.</p></div>
+<div class="system"><div class="lanes" aria-hidden="true"><span class="gap"></span><span class="c-you">You</span><span>Claude</span><span class="c-ck">Checks</span></div>
+<div class="bars" role="tablist" aria-label="The eight phases">
+<button class="bar" role="tab" id="t1" aria-controls="p1" aria-selected="true" tabindex="0"><span class="bar-name"><b>1</b> Idea</span><span class="staff you"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M44.6 36V11" stroke="currentColor" stroke-width="1.8"/><ellipse cx="38" cy="36" rx="7.6" ry="5.4" transform="rotate(-22 38 36)" fill="currentColor"/><path d="M55.4 28V53" stroke="currentColor" stroke-width="1.8"/><ellipse cx="62" cy="28" rx="7.6" ry="5.4" transform="rotate(-22 62 28)" fill="currentColor"/></svg></span><span class="staff ai"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M56.6 40V15" stroke="currentColor" stroke-width="1.8"/><ellipse cx="50" cy="40" rx="7.6" ry="5.4" transform="rotate(-22 50 40)" fill="currentColor"/></svg></span><span class="staff ck"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M41 24h18v5.500H41z" fill="currentColor" opacity=".45"/></svg></span></button>
+<button class="bar" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="bar-name"><b>2</b> Stack<span class="sr">, waits for your yes</span></span><span class="staff you"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M31 41a19 19 0 0 1 38 0c-3-9-10-13.500-19-13.500S34 32 31 41Z" fill="currentColor"/><circle cx="50" cy="38.500" r="3.700" fill="currentColor"/></svg></span><span class="staff ai"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M44.6 44V19" stroke="currentColor" stroke-width="1.8"/><ellipse cx="38" cy="44" rx="7.6" ry="5.4" transform="rotate(-22 38 44)" fill="currentColor"/><path d="M55.4 32V57" stroke="currentColor" stroke-width="1.8"/><ellipse cx="62" cy="32" rx="7.6" ry="5.4" transform="rotate(-22 62 32)" fill="currentColor"/></svg></span><span class="staff ck"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M41 24h18v5.500H41z" fill="currentColor" opacity=".45"/></svg></span></button>
+<button class="bar" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span class="bar-name"><b>3</b> Tools<span class="sr">, waits for your yes</span></span><span class="staff you"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M31 41a19 19 0 0 1 38 0c-3-9-10-13.500-19-13.500S34 32 31 41Z" fill="currentColor"/><circle cx="50" cy="38.500" r="3.700" fill="currentColor"/></svg></span><span class="staff ai"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M56.6 36V11" stroke="currentColor" stroke-width="1.8"/><ellipse cx="50" cy="36" rx="7.6" ry="5.4" transform="rotate(-22 50 36)" fill="currentColor"/></svg></span><span class="staff ck"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M41 24h18v5.500H41z" fill="currentColor" opacity=".45"/></svg></span></button>
+<button class="bar" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><span class="bar-name"><b>4</b> Design</span><span class="staff you"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M41 24h18v5.500H41z" fill="currentColor" opacity=".45"/></svg></span><span class="staff ai"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M32.6 48V23" stroke="currentColor" stroke-width="1.8"/><ellipse cx="26" cy="48" rx="7.6" ry="5.4" transform="rotate(-22 26 48)" fill="currentColor"/><path d="M56.6 36V11" stroke="currentColor" stroke-width="1.8"/><ellipse cx="50" cy="36" rx="7.6" ry="5.4" transform="rotate(-22 50 36)" fill="currentColor"/><path d="M67.4 24V49" stroke="currentColor" stroke-width="1.8"/><ellipse cx="74" cy="24" rx="7.6" ry="5.4" transform="rotate(-22 74 24)" fill="currentColor"/></svg></span><span class="staff ck"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M41 24h18v5.500H41z" fill="currentColor" opacity=".45"/></svg></span></button>
+<button class="bar" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1"><span class="bar-name"><b>5</b> Plan<span class="sr">, waits for your yes</span></span><span class="staff you"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M31 41a19 19 0 0 1 38 0c-3-9-10-13.500-19-13.500S34 32 31 41Z" fill="currentColor"/><circle cx="50" cy="38.500" r="3.700" fill="currentColor"/></svg></span><span class="staff ai"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M31.4 28V53" stroke="currentColor" stroke-width="1.8"/><ellipse cx="38" cy="28" rx="7.6" ry="5.4" transform="rotate(-22 38 28)" fill="currentColor"/><path d="M68.6 40V15" stroke="currentColor" stroke-width="1.8"/><ellipse cx="62" cy="40" rx="7.6" ry="5.4" transform="rotate(-22 62 40)" fill="currentColor"/></svg></span><span class="staff ck"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M56.6 36V11" stroke="currentColor" stroke-width="1.8"/><ellipse cx="50" cy="36" rx="7.6" ry="5.4" transform="rotate(-22 50 36)" fill="currentColor"/></svg></span></button>
+<button class="bar" role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1"><span class="bar-name"><b>6</b> Build<span class="sr">, waits for your yes</span></span><span class="staff you"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M31 41a19 19 0 0 1 38 0c-3-9-10-13.500-19-13.500S34 32 31 41Z" fill="currentColor"/><circle cx="50" cy="38.500" r="3.700" fill="currentColor"/></svg></span><span class="staff ai"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M32.6 44V19" stroke="currentColor" stroke-width="1.8"/><ellipse cx="26" cy="44" rx="7.6" ry="5.4" transform="rotate(-22 26 44)" fill="currentColor"/><path d="M43.4 32V57" stroke="currentColor" stroke-width="1.8"/><ellipse cx="50" cy="32" rx="7.6" ry="5.4" transform="rotate(-22 50 32)" fill="currentColor"/><path d="M67.4 24V49" stroke="currentColor" stroke-width="1.8"/><ellipse cx="74" cy="24" rx="7.6" ry="5.4" transform="rotate(-22 74 24)" fill="currentColor"/></svg></span><span class="staff ck"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M44.6 40V15" stroke="currentColor" stroke-width="1.8"/><ellipse cx="38" cy="40" rx="7.6" ry="5.4" transform="rotate(-22 38 40)" fill="currentColor"/><path d="M55.4 28V53" stroke="currentColor" stroke-width="1.8"/><ellipse cx="62" cy="28" rx="7.6" ry="5.4" transform="rotate(-22 62 28)" fill="currentColor"/></svg></span></button>
+<button class="bar" role="tab" id="t7" aria-controls="p7" aria-selected="false" tabindex="-1"><span class="bar-name"><b>7</b> Launch check<span class="sr">, waits for your yes</span></span><span class="staff you"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M31 41a19 19 0 0 1 38 0c-3-9-10-13.500-19-13.500S34 32 31 41Z" fill="currentColor"/><circle cx="50" cy="38.500" r="3.700" fill="currentColor"/></svg></span><span class="staff ai"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M56.6 36V11" stroke="currentColor" stroke-width="1.8"/><ellipse cx="50" cy="36" rx="7.6" ry="5.4" transform="rotate(-22 50 36)" fill="currentColor"/></svg></span><span class="staff ck"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M19.4 24V49" stroke="currentColor" stroke-width="1.8"/><ellipse cx="26" cy="24" rx="7.6" ry="5.4" transform="rotate(-22 26 24)" fill="currentColor"/><path d="M56.6 36V11" stroke="currentColor" stroke-width="1.8"/><ellipse cx="50" cy="36" rx="7.6" ry="5.4" transform="rotate(-22 50 36)" fill="currentColor"/><path d="M80.6 48V23" stroke="currentColor" stroke-width="1.8"/><ellipse cx="74" cy="48" rx="7.6" ry="5.4" transform="rotate(-22 74 48)" fill="currentColor"/></svg></span></button>
+<button class="bar" role="tab" id="t8" aria-controls="p8" aria-selected="false" tabindex="-1"><span class="bar-name"><b>8</b> Go live<span class="sr">, waits for your yes</span></span><span class="staff you"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M31 41a19 19 0 0 1 38 0c-3-9-10-13.500-19-13.500S34 32 31 41Z" fill="currentColor"/><circle cx="50" cy="38.500" r="3.700" fill="currentColor"/></svg></span><span class="staff ai"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M31.4 32V57" stroke="currentColor" stroke-width="1.8"/><ellipse cx="38" cy="32" rx="7.6" ry="5.4" transform="rotate(-22 38 32)" fill="currentColor"/><path d="M68.6 40V15" stroke="currentColor" stroke-width="1.8"/><ellipse cx="62" cy="40" rx="7.6" ry="5.4" transform="rotate(-22 62 40)" fill="currentColor"/></svg></span><span class="staff ck"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M43.4 32V57" stroke="currentColor" stroke-width="1.8"/><ellipse cx="50" cy="32" rx="7.6" ry="5.4" transform="rotate(-22 50 32)" fill="currentColor"/></svg></span></button>
+</div></div>
+<div class="phase" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="-1">
+<h3>1. Idea</h3>
+<dl><div><dt class="c-ai">What Claude does</dt><dd>Asks up to five questions, each with the answer it will assume if you skip it. Then it decides how big the project is.</dd></div><div><dt class="c-you">What you do</dt><dd>Answer what you can. “I don’t know” is fine.</dd></div><div><dt>What you end up with</dt><dd>A short brief, and a list of what version one leaves out.</dd></div></dl>
+<button class="go" data-next="1">Next phase</button></div>
+<div class="phase" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="-1">
+<h3>2. Stack</h3>
+<dl><div><dt class="c-ai">What Claude does</dt><dd>Picks one tool for each part: website, server, database, sign-in and hosting. Each pick comes with a reason and one backup.</dd></div><div><dt class="c-you">What you do</dt><dd>Say yes, or name something you would rather use.</dd></div><div><dt>What you end up with</dt><dd>One clear choice for each part.</dd></div></dl>
+<button class="go yes" data-next="2">Say yes and go on</button></div>
+<div class="phase" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="-1">
+<h3>3. Tools</h3>
+<dl><div><dt class="c-ai">What Claude does</dt><dd>Lists the skills and MCP servers that would help, which ones you already have, and what to do without the rest.</dd></div><div><dt class="c-you">What you do</dt><dd>Say yes before anything is installed.</dd></div><div><dt>What you end up with</dt><dd>A table: installed, missing or optional.</dd></div></dl>
+<button class="go yes" data-next="3">Say yes and go on</button></div>
+<div class="phase" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="-1">
+<h3>4. Design</h3>
+<dl><div><dt class="c-ai">What Claude does</dt><dd>Draws how the parts connect. Decides who may see which data, where limits and caching go, and where secret keys live.</dd></div><div><dt class="c-you">What you do</dt><dd>Nothing yet. You will see it all in the plan.</dd></div><div><dt>What you end up with</dt><dd>A diagram, the data tables and the access rules.</dd></div></dl>
+<button class="go" data-next="4">Next phase</button></div>
+<div class="phase" role="tabpanel" id="p5" aria-labelledby="t5" tabindex="-1">
+<h3>5. Plan</h3>
+<dl><div><dt class="c-ai">What Claude does</dt><dd>Splits the work into small pieces, each with the check that will prove it. Then it checks the plan against itself.</dd></div><div><dt class="c-you">What you do</dt><dd>Read the plan. It opens with the choices waiting for your OK, and shows what it will cost.</dd></div><div><dt>What you end up with</dt><dd>The full plan, in one file in your project.</dd></div></dl>
+<button class="go yes" data-next="5">Say yes and go on</button></div>
+<div class="phase" role="tabpanel" id="p6" aria-labelledby="t6" tabindex="-1">
+<h3>6. Build</h3>
+<dl><div><dt class="c-ai">What Claude does</dt><dd>Builds one small piece at a time. Each is tested, scanned and reviewed before the next one starts.</dd></div><div><dt class="c-you">What you do</dt><dd>Try what was built. Say yes after each build phase.</dd></div><div><dt>What you end up with</dt><dd>Working pieces, starting with a first version for a few real people to try.</dd></div></dl>
+<button class="go yes" data-next="6">Say yes and go on</button></div>
+<div class="phase" role="tabpanel" id="p7" aria-labelledby="t7" tabindex="-1">
+<h3>7. Launch check</h3>
+<dl><div><dt class="c-ai">What Claude does</dt><dd>Goes through the launch checklist and writes down what it ran and what it saw for every line.</dd></div><div><dt class="c-you">What you do</dt><dd>Decide whether to go live. If something failed, you hear about it first.</dd></div><div><dt>What you end up with</dt><dd>A checklist backed by evidence.</dd></div></dl>
+<button class="go yes" data-next="7">Say yes and go on</button></div>
+<div class="phase" role="tabpanel" id="p8" aria-labelledby="t8" tabindex="-1">
+<h3>8. Go live</h3>
+<dl><div><dt class="c-ai">What Claude does</dt><dd>Gets the undo step ready, puts the app online, then tries it on the real site.</dd></div><div><dt class="c-you">What you do</dt><dd>Say “deploy”. You say it again for every release.</dd></div><div><dt>What you end up with</dt><dd>A live app, with alerts, backups and a list of what is next.</dd></div></dl>
+<button class="go yes" data-next="0">Start again</button></div>
+</section>
+
+<section class="part wrap split" id="install" aria-labelledby="h-install">
+<div><h2 id="h-install">Install it</h2><p class="lead">You need Claude Code, in the desktop app or a terminal. You do this once per computer.</p></div>
+<ol class="steps">
+<li><h3>Ask Claude to do it</h3><p>The easy way. Paste this into a Claude Code session.</p><div class="copy"><pre id="ask" tabindex="0"><code>Get https://github.com/Heatnervana/project-orchestrator and copy its inner project-orchestrator folder into my personal Claude skills folder. Show me what you will do first.</code></pre><button data-copy="ask" aria-label="Copy the install request">Copy</button></div>
+<details><summary>Or install it by hand on Windows</summary><p>In PowerShell. You need Git.</p><div class="copy"><pre id="ps" tabindex="0"><code>git clone https://github.com/Heatnervana/project-orchestrator
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force project-orchestrator\project-orchestrator "$HOME\.claude\skills\"</code></pre><button data-copy="ps" aria-label="Copy the Windows commands">Copy</button></div></details>
+<details><summary>Or install it by hand on Mac or Linux</summary><p>In a terminal. You need Git.</p><div class="copy"><pre id="sh" tabindex="0"><code>git clone https://github.com/Heatnervana/project-orchestrator
+mkdir -p ~/.claude/skills
+cp -R project-orchestrator/project-orchestrator ~/.claude/skills/</code></pre><button data-copy="sh" aria-label="Copy the Mac and Linux commands">Copy</button></div></details></li>
+<li><h3>Start a new session</h3><p>Claude looks for skills when a session starts. Ask “Do you have the project-orchestrator skill?” to be sure.</p></li>
+<li><h3>Open an empty folder and say your idea</h3><p>Use one folder for each project. The plan is saved there, so you can close Claude and come back later.</p></li>
+</ol>
+</section>
+
+<section class="part wrap" id="use" aria-labelledby="h-use">
+<h2 id="h-use">What to say to it</h2><p>There are no commands to learn. Say it your own way. These are just examples.</p>
+<ul class="said"><li><q>I want to build a booking app for a nail salon. Plan it for me.</q><span>A full plan, with your choices at the top. This is the usual way to start.</span></li><li><q>What tech stack should I use for an online shop?</q><span>One pick for each part, with the reason. Good when you only need that answer.</span></li><li><q>Plan it, and don't ask me questions.</q><span>It makes its best guesses, lists them, and marks what still needs your OK.</span></li><li><q>I want to run it on my own computer first.</q><span>The same plan without the hosting. You can add that later.</span></li><li><q>Is my app safe to launch?</q><span>A report on an app you already have. It changes none of your files.</span></li><li><q>Let's carry on with my project.</q><span>It opens the plan file and picks up where you stopped, even in a new session.</span></li></ul>
+</section>
+
+<section class="part wrap" aria-labelledby="h-loop">
+<h2 id="h-loop">How each piece gets built</h2><p>In phase 6, every piece goes through the same eight steps. The next one starts only when they are finished.</p>
+<ol class="loop"><li><h3>Agree on one piece</h3><span class="who c-you">You and Claude</span><p>Something a person can do, such as “a customer can book a time”.</p></li><li><h3>Read the real code</h3><span class="who c-ai">Claude</span><p>It looks up how a library works instead of guessing.</p></li><li><h3>Write a check that fails</h3><span class="who c-ai">Claude</span><p>It has to fail first, because the feature is not there yet.</p></li><li><h3>Build until it passes</h3><span class="who c-ai">Claude</span><p>And change nothing outside that piece.</p></li><li><h3>Tidy up</h3><span class="who c-ai">Claude</span><p>Keep one version of each thing, with clear names.</p></li><li><h3>Scan it</h3><span class="who c-ck">Automatic check</span><p>Look for leaked keys, unsafe code and packages with known problems.</p></li><li><h3>Have it reviewed</h3><span class="who c-ai">Claude</span><p>By a fresh reviewer that did not write it. Risky pieces get three.</p></li><li><h3>Push it</h3><span class="who c-ck">Automatic check</span><p>The automatic tests must pass on a clean machine. That is “done”, not “live”.</p></li></ol>
+</section>
+
+<section class="tint" id="checks" aria-labelledby="h-gate"><div class="wrap">
+<h2 id="h-gate">What it checks before launch</h2><p>Code that looks right does not count. Each line needs something that was run, and what it showed. These are some of the checks for an app with accounts.</p>
+<dl class="gate"><div><dt>Private data stays private</dt><dd>Sign in as two people and try to read each other's records.</dd></div><div><dt>No keys in the browser</dt><dd>Search the finished website files for secret keys.</dd></div><div><dt>Sign-in holds up</dt><dd>Send expired, altered and missing sign-in tokens. All must be refused.</dd></div><div><dt>Limits work</dt><dd>Send too many requests and see them blocked.</dd></div><div><dt>Slow jobs run in the background</dt><dd>Stop one halfway. It must still finish once, or fail cleanly.</dd></div><div><dt>It copes with a crowd</dt><dd>Load test it at your busiest moment, then at twice that.</dd></div><div><dt>Backups come back</dt><dd>Restore one and count the records.</dd></div><div><dt>Someone else has looked</dt><dd>Run a security audit, with no serious problem left open.</dd></div></dl>
+<p style="margin-top:2.250rem"><strong>“Not run” is never a pass.</strong> If a check could not be done, the report says so. You can accept a risk, and it writes down that you did.</p>
+</div></section>
+
+<section class="part wrap" aria-labelledby="h-size">
+<h2 id="h-size">It fits the size of your project</h2><p>A one-page site does not need what a payment app needs. If you ask for something you don't need, it tells you why. You still decide.</p>
+<table><thead><tr><th scope="col">Size</th><th scope="col">For example</th><th scope="col">What it gets</th></tr></thead><tbody>
+<tr><th scope="row">Small</th><td>A portfolio, or a business page with a contact form</td><td>A one-page plan, simple hosting and a short checklist</td></tr>
+<tr><th scope="row">Standard</th><td>An app where people sign in or save things</td><td>All eight phases and the full launch checklist</td></tr>
+<tr><th scope="row">Heavy</th><td>Payments, health or money records, or very large crowds</td><td>All of that, plus a study of likely attacks, a gradual launch and a second security audit</td></tr>
+</tbody></table>
+</section>
+
+<section class="part wrap two">
+<div><h2>What always waits for you</h2><p class="lead">Claude is told to ask before:</p>
+<ul class="plain"><li>Installing anything or connecting a new tool</li><li>Creating an account</li><li>Spending money</li><li>Putting anything online, or changing your web address settings</li><li>Changing a database in a way that could lose data</li></ul>
+<p class="lead">You type passwords and secret keys in yourself. Never paste them into the chat.</p></div>
+<div><h2>Nice to have</h2><p class="lead">The plan works without these. They make the checks stronger.</p>
+<ul class="plain"><li><strong>Node.js 18 or newer, and Git,</strong> to run the included check scripts</li><li><strong>gitleaks, semgrep and osv-scanner,</strong> three free scanners. Without them the scan says “incomplete”, never “clean”</li><li><strong>GitHub CLI,</strong> for the check just before going live</li></ul></div>
+</section>
+
+<section class="part wrap split" aria-labelledby="h-test">
+<div><h2 id="h-test">What has been tested, and what hasn't</h2></div>
+<div>
+<p>In 15 sample code changes, its reviewer caught all 12 bugs planted there, with no false alarms. For a sample project, the database it designed passed all 35 access checks.</p>
+<p class="lead">Those tests are small, and one review rule was improved using the same samples. This version has not yet built a full app or put one online. Start with something small, and get expert help for payments, health data or apps for children.</p>
+</div>
+</section>
+</main>
+<footer><div class="wrap">
+<p>Parts of this skill come from the <a href="https://github.com/brewed-ops/agentic-framework-kit">BrewedOps Agentic Framework kit</a> by Kenneth Villar (MIT licence). Its review rules were adapted from <a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a> (Apache 2.0).</p>
+<p>This is a separate project. Neither of them, nor Anthropic, made or endorsed it.</p>
+</div></footer>
+<script>
+(function(){
+ var tabs=[].slice.call(document.querySelectorAll('.bar')),panels=[].slice.call(document.querySelectorAll('.phase'));
+ function show(i,focus){tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;panels[k].hidden=k!==i});
+  if(focus==='tab')tabs[i].focus();
+  if(focus==='panel'){panels[i].querySelector('.go').focus({preventScroll:true})}
+  if(focus&&innerWidth<832)panels[i].scrollIntoView({block:'nearest'})}
+ tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i,'click')});
+  t.addEventListener('keydown',function(e){var k={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:7}[e.key];if(k===undefined)return;e.preventDefault();show((k+8)%8,'tab')})});
+ document.querySelectorAll('[data-next]').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.next,'panel')})});
+ show(0);
+ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+  var el=document.getElementById(b.dataset.copy),text=el.textContent;
+  function done(ok){b.textContent=ok?'Copied':'Press Ctrl+C';setTimeout(function(){b.textContent='Copy'},2000)}
+  function old(){var r=document.createRange(),s=getSelection();r.selectNodeContents(el);s.removeAllRanges();s.addRange(r);var ok=false;try{ok=document.execCommand('copy')}catch(e){}done(ok)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){done(true)},old);else old()})});
+})();
+</script>
+</body>
+</html>
