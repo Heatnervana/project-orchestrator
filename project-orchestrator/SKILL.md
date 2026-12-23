@@ -1,11 +1,12 @@
 ---
 name: project-orchestrator
 description: Plans and builds a whole software project from idea to launch. Picks the tech stack for frontend, backend, database, auth and deployment; names the skills and MCP servers each layer needs; designs the architecture; writes specs and test-first tasks; splits the work between agents; and proves launch readiness (rate limiting, real auth, row-level security, no exposed API keys, Redis caching, background jobs, CI/CD, load test, security audit). Use whenever someone wants to build, plan, architect or start an app, website, SaaS, dashboard, API or MVP; asks "what tech stack should I use" or "what skills or MCPs do I need"; wants a system design or project roadmap; or asks whether an app is ready to launch, even if they only describe an idea. Not for a single bug fix or one feature in an established codebase.
+compatibility: Works in any AI coding tool that reads Agent Skills (Claude Code, Codex, Cursor, Gemini CLI, Antigravity, GitHub Copilot, OpenCode). The check scripts need Node.js 18+ and Git.
 ---
 
 # Project Orchestrator
 
-Take a project from idea to a launch that has been proven ready. You are the orchestrator: you decide, brief, check and integrate. Installed skills and sub-agents do the specialist work.
+Take a project from idea to a launch that has been proven ready. You are the orchestrator: you decide, brief, check and integrate. Installed skills and helper agents do the specialist work; where the tool has none, you do the jobs one after another.
 
 Two failures matter most. One is a project that works in a demo but leaks data or falls over in public. The other is a small project buried under infrastructure it never needed. Sizing prevents the second; the launch gate prevents the first.
 
@@ -15,6 +16,7 @@ Two failures matter most. One is a project that works in a demo but leaks data o
 - **Recommend, don't list.** Give one choice per layer, the reason, and one backup. The person came for a decision.
 - **Explain at their level.** If they are new to this, say what each piece does in a few words ("Redis: fast temporary storage").
 - **Check versions and commands in current docs** before relying on them. The commands here were checked in December 2026.
+- **Any AI tool can run this.** Commands and folders differ between Claude Code, Codex, Cursor, Gemini, Copilot and others. Use the row for the tool you are in from `references/ai-tools.md`, never another tool's. If you can only chat, with no access to files, plan only.
 - **Evidence before "done".** A check counts only when you ran it and saw the result. Otherwise it is "not run".
 
 Ask before: installing anything, connecting an MCP, creating accounts, spending money, deploying to production, changing DNS, or running a migration that can lose data. The person types real secrets into the host's settings or a local `.env` themselves; never ask for one in chat.
@@ -47,14 +49,14 @@ Add a control because of a fact about the project, not because it is on a list. 
 |---|---|---|---|---|
 | 1 | Idea | - | Brief and size | Only for answers |
 | 2 | Stack | `references/stacks.md` | One pick per layer | **Yes** |
-| 3 | Tools | `references/tools.md` | Skills and MCPs, installed or missing | Before installing |
+| 3 | Tools | `references/tools.md`, `references/ai-tools.md` | Skills and MCPs, installed or missing | Before installing |
 | 4 | Architecture | `backend.md`, `database.md`, `frontend.md`, `secrets.md`, and `ai-features.md` if it uses AI | Diagram, tables, API list, access rules | - |
 | 5 | Spec and tasks | `references/agents.md` | Specs, test-first tasks, who does what | **Yes: the whole plan** |
 | 6 | Build | `references/build-loop.md`, then the guide for each layer; `migrations.md` for changes to a live database | Working, tested slices | **Yes: after each build phase** |
 | 7 | Launch gate | `references/launch-gate.md` | Evidence for every check | **Yes: to go live** |
 | 8 | Go live and after | `references/deployment.md`, and your host in `hosts.md` | Proven live, monitoring, backups, next steps | **Yes: for each release** |
 
-Read a guide when its phase needs it. Planning a Standard project in one go needs most of them. A Small project needs only `stacks.md`, `tools.md` and the first table in `launch-gate.md`.
+Read a guide when its phase needs it. Planning a Standard project in one go needs most of them. A Small project needs only `stacks.md`, `tools.md` and the first table in `launch-gate.md`; open `ai-tools.md` only if something gets installed.
 
 ### 1. Idea
 Use what they already told you. Ask only what would change the design, in one batch of at most five questions, each with the default you will assume:

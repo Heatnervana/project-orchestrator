@@ -49,11 +49,11 @@ A blocking or major finding means Fail. Minor findings alone are a Pass: fix the
 Report a review as what ran, what was found, and what was not covered. Never as "no bugs".
 
 ## Spec Kit for a big feature
-Run in order, reading each result before the next: `/speckit-specify`, `/speckit-clarify`, `/speckit-plan`, `/speckit-tasks`, `/speckit-analyze`.
+Run in order, reading each result before the next (in Codex, with `$` instead of `/`): `/speckit-specify`, `/speckit-clarify`, `/speckit-plan`, `/speckit-tasks`, `/speckit-analyze`.
 - Run `/speckit-constitution` once per project and put the non-negotiables there: test first, owner checks and RLS, no secrets in the browser, review by someone else.
 - Give `/speckit-plan` the stack and contract from `PLAN.md`. If its result disagrees, settle it and correct one of them.
 - Take the tasks through the loop above in small groups. `/speckit-implement` runs through the task list, so ask it for one group at a time.
 - Finish with `/speckit-converge`. It compares the code with the spec, plan and tasks, and adds anything still missing to `tasks.md`. Build those tasks and run it again until it reports `Converged`.
 
 ## Learn from each bug
-After fixing a bug, ask what let it through. Make the smallest lasting change: a test first, then a check in CI, then a line in the project's `CLAUDE.md` or `AGENTS.md`. Keep that file under a page; delete rules that no longer earn their place.
+After fixing a bug, ask what let it through. Make the smallest lasting change: a test first, then a check in CI, then a line in the project's `AGENTS.md`. Keep that file under a page; delete rules that no longer earn their place.

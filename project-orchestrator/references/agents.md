@@ -28,30 +28,29 @@ These are jobs, not seven agents at once. Run two or three together at most, or 
 - Agents do not deploy, install, spend, or handle real secrets. They report the need and you ask.
 
 ## Make the rules hold
-Instructions can be forgotten. Set these up in the Foundation phase, so that the important ones cannot be. Show the person each file first, because these change how Claude behaves in their project. If `.claude/settings.json` exists, merge into it.
+Instructions can be forgotten. Set these up in the Foundation phase, so that the important ones cannot be. Show the person each file first, because these change how the AI behaves in their project.
 
 | Rule | What enforces it |
 |---|---|
-| Every session knows the rules | Fill in `assets/AGENTS.template.md` as `AGENTS.md`, with a `CLAUDE.md` holding `@AGENTS.md`. If either exists, merge into it |
-| The reviewer changes nothing | Copy `assets/reviewer.agent.md` to `.claude/agents/reviewer.md` and `references/file-rules.md` to `docs/project/`. It has no tool that can edit or run commands. If it is not offered yet, start a new session. A general agent told to follow the file is only asked to change nothing, so say so in the report |
-| Work is not finished while tests fail | Copy `scripts/verify-on-stop.mjs` to `.claude/hooks/` and add the hook below |
+| Every session knows the rules | Fill in `assets/AGENTS.template.md` as `AGENTS.md`. If it exists, merge into it. If there is a `CLAUDE.md`, its first line is `@AGENTS.md` |
+| The reviewer changes nothing | `scripts/setup-tool.mjs` adds it in this tool's own format. In most tools it cannot edit; in Codex, and with a general agent, it is only told not to, so say so in the report and check `git status` afterwards. If it is not offered yet, start a new session |
+| Work is not finished while tests fail | The same script adds a stop hook, where the tool has one |
 | No merge without passing checks | Branch protection with required checks |
 | No launch with unproven checks | `check-launch-gate.mjs` in the production job |
 | Production needs a person | A required reviewer on the production environment |
 
-```json
-{ "hooks": { "Stop": [ { "hooks": [ {
-  "type": "command", "command": "node", "timeout": 300,
-  "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/verify-on-stop.mjs", "npm test"]
-} ] } ] } }
 ```
-Use the project's own fast test command (`php artisan test`, say) and leave slow suites to CI. The hook sends Claude back once per turn, so it cannot loop. If tests still fail, Claude must say so.
+node <this skill's folder>/scripts/setup-tool.mjs --tool <name> --test "npm test"
+```
+This shows the files. Add `--write` after a yes. The tool names, and what each one can and cannot enforce, are in `ai-tools.md`. If the team uses two tools, run it for each.
+
+Use the project's own fast test command (`php artisan test`, say) and leave slow suites to CI. The hook sends the AI back once per turn, so it cannot loop. If tests still fail, say so.
 
 ```yaml
 # Production job, before the deploy step
 - run: node scripts/check-launch-gate.mjs docs/project/LAUNCH.md --size standard
 ```
-Use `small`, `standard` or `heavy`, and add `--ai` if the app has AI features. It fails on any line that is missing, failed, not run, or has no evidence. It cannot tell whether evidence is true, so the person still reads it. They also review every change to `.claude/`, `.github/` and these scripts, because an agent that can edit a guard can remove it.
+Use `small`, `standard` or `heavy`, and add `--ai` if the app has AI features. It fails on any line that is missing, failed, not run, or has no evidence. It cannot tell whether evidence is true, so the person still reads it. They also review every change to `.github/`, these scripts and the AI tool's own folder (`.claude/`, `.codex/`, `.cursor/`, `.gemini/`, `.opencode/`), because an agent that can edit a guard can remove it.
 
 Branch protection and required reviewers may depend on the GitHub plan. If one is unavailable, say so.
 

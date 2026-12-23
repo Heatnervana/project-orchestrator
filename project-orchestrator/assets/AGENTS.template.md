@@ -1,4 +1,4 @@
-<!-- Copy to the project root as AGENTS.md, and add a CLAUDE.md with the single line @AGENTS.md. Unknown = TBD, never invented. Keep it under a page. -->
+<!-- Copy to the project root as AGENTS.md. Most AI tools read it by themselves; see ai-tools.md for the ones that need a setting. Unknown = TBD, never invented. Keep it under a page. -->
 # <Project>
 
 <What it is, for whom.> Plan and current phase: `docs/project/PLAN.md`. Read it first.

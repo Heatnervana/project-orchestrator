@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project Orchestrator, a skill for Claude</title>
-<meta name="description" content="A Claude skill that plans and builds a whole app with you, from idea to launch. What it does, how to install it and how to use it.">
+<title>Project Orchestrator, a skill for AI coding tools</title>
+<meta name="description" content="A skill for Claude Code, Codex, Cursor, Gemini, Copilot and other AI tools. It plans and builds a whole app with you, from idea to launch. What it does, how to install it and how to use it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 14 44 34'%3E%3Cpath d='M31 41a19 19 0 0 1 38 0c-3-9-10-13.500-19-13.500S34 32 31 41Z' fill='%23b4163c'/%3E%3Ccircle cx='50' cy='38.500' r='3.700' fill='%23b4163c'/%3E%3C/svg%3E">
 <style>
 :root{--cover:#f4cb4c;--paper:#fff;--ink:#1e2a44;--soft:#4b5670;--line:#b3bccd;--wash:#eff3f9;--you:#b4163c;--ck:#0b6b58;
@@ -56,6 +56,8 @@ dt{font-weight:700}dd{margin:.2rem 0 0}
 .part{padding-top:clamp(4rem,8vw,6.500rem)}
 .part>p,.tint h2+p,.lead{margin-top:.8rem}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem 4rem;align-items:start}
+.pick{border:0;margin:1.250rem 0 0;padding:0;display:grid;gap:.6rem}.pick label{display:flex;gap:.6rem;align-items:baseline;cursor:pointer}.pick input{accent-color:var(--you);width:1.1rem;height:1.1rem;flex:none;transform:translateY(.15rem)}
+td code{font:.95rem Consolas,Menlo,monospace}
 .steps{margin:0;padding:0;list-style:none;counter-reset:s}
 .steps>li{counter-increment:s;padding-left:3rem;position:relative}
 .steps>li+li{margin-top:2.250rem}
@@ -109,14 +111,14 @@ footer p+p{margin-top:.8rem}
 </head>
 <body>
 <header class="cover"><div class="wrap">
-<nav aria-label="On this page"><strong>Project Orchestrator</strong><a href="#install">Install</a><a href="#use">Use it</a><a href="#checks">What it checks</a><a href="https://github.com/Heatnervana/project-orchestrator">GitHub</a></nav>
-<h1>You conduct.<br>Claude builds the app.</h1>
-<p>Project Orchestrator is a skill for Claude. Tell it what you want to make, in plain words. It picks the tools, writes the plan and builds it in small checked pieces, from the first idea to a live app.</p>
+<nav aria-label="On this page"><strong>Project Orchestrator</strong><a href="#install">Install</a><a href="#tools">AI tools</a><a href="#use">Use it</a><a href="#checks">What it checks</a><a href="https://github.com/Heatnervana/project-orchestrator">GitHub</a></nav>
+<h1>You conduct.<br>Your AI builds the app.</h1>
+<p>Project Orchestrator is a skill for Claude Code, Codex, Cursor, Gemini, Copilot and other AI coding tools. Say what you want to make, in plain words. It picks the tools, writes the plan and builds it in small checked pieces, from the first idea to a live app.</p>
 </div></header>
 <main>
 <section class="score wrap" aria-labelledby="how">
-<div class="score-intro"><h2 id="how">How a project plays out</h2><p>Read it like sheet music, from phase 1 to 8. At every <svg class="hold" viewBox="28 18 44 26" role="img" aria-label="hold symbol"><path d="M31 41a19 19 0 0 1 38 0c-3-9-10-13.500-19-13.500S34 32 31 41Z" fill="currentColor"/><circle cx="50" cy="38.500" r="3.700" fill="currentColor"/></svg> Claude stops and waits for your yes. Pick a phase to see what happens in it.</p></div>
-<div class="system"><div class="lanes" aria-hidden="true"><span class="gap"></span><span class="c-you">You</span><span>Claude</span><span class="c-ck">Checks</span></div>
+<div class="score-intro"><h2 id="how">How a project plays out</h2><p>Read it like sheet music, from phase 1 to 8. At every <svg class="hold" viewBox="28 18 44 26" role="img" aria-label="hold symbol"><path d="M31 41a19 19 0 0 1 38 0c-3-9-10-13.500-19-13.500S34 32 31 41Z" fill="currentColor"/><circle cx="50" cy="38.500" r="3.700" fill="currentColor"/></svg> it stops and waits for your yes. Pick a phase to see what happens in it.</p></div>
+<div class="system"><div class="lanes" aria-hidden="true"><span class="gap"></span><span class="c-you">You</span><span>Your AI</span><span class="c-ck">Checks</span></div>
 <div class="bars" role="tablist" aria-label="The eight phases">
 <button class="bar" role="tab" id="t1" aria-controls="p1" aria-selected="true" tabindex="0"><span class="bar-name"><b>1</b> Idea</span><span class="staff you"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M44.6 36V11" stroke="currentColor" stroke-width="1.8"/><ellipse cx="38" cy="36" rx="7.6" ry="5.4" transform="rotate(-22 38 36)" fill="currentColor"/><path d="M55.4 28V53" stroke="currentColor" stroke-width="1.8"/><ellipse cx="62" cy="28" rx="7.6" ry="5.4" transform="rotate(-22 62 28)" fill="currentColor"/></svg></span><span class="staff ai"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M56.6 40V15" stroke="currentColor" stroke-width="1.8"/><ellipse cx="50" cy="40" rx="7.6" ry="5.4" transform="rotate(-22 50 40)" fill="currentColor"/></svg></span><span class="staff ck"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M41 24h18v5.500H41z" fill="currentColor" opacity=".45"/></svg></span></button>
 <button class="bar" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="bar-name"><b>2</b> Stack<span class="sr">, waits for your yes</span></span><span class="staff you"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M31 41a19 19 0 0 1 38 0c-3-9-10-13.500-19-13.500S34 32 31 41Z" fill="currentColor"/><circle cx="50" cy="38.500" r="3.700" fill="currentColor"/></svg></span><span class="staff ai"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M44.6 44V19" stroke="currentColor" stroke-width="1.8"/><ellipse cx="38" cy="44" rx="7.6" ry="5.4" transform="rotate(-22 38 44)" fill="currentColor"/><path d="M55.4 32V57" stroke="currentColor" stroke-width="1.8"/><ellipse cx="62" cy="32" rx="7.6" ry="5.4" transform="rotate(-22 62 32)" fill="currentColor"/></svg></span><span class="staff ck"><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M41 24h18v5.500H41z" fill="currentColor" opacity=".45"/></svg></span></button>
@@ -129,61 +131,77 @@ footer p+p{margin-top:.8rem}
 </div></div>
 <div class="phase" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="-1">
 <h3>1. Idea</h3>
-<dl><div><dt class="c-ai">What Claude does</dt><dd>Asks up to five questions, each with the answer it will assume if you skip it. Then it decides how big the project is.</dd></div><div><dt class="c-you">What you do</dt><dd>Answer what you can. “I don’t know” is fine.</dd></div><div><dt>What you end up with</dt><dd>A short brief, and a list of what version one leaves out.</dd></div></dl>
+<dl><div><dt class="c-ai">What your AI does</dt><dd>Asks up to five questions, each with the answer it will assume if you skip it. Then it decides how big the project is.</dd></div><div><dt class="c-you">What you do</dt><dd>Answer what you can. “I don’t know” is fine.</dd></div><div><dt>What you end up with</dt><dd>A short brief, and a list of what version one leaves out.</dd></div></dl>
 <button class="go" data-next="1">Next phase</button></div>
 <div class="phase" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="-1">
 <h3>2. Stack</h3>
-<dl><div><dt class="c-ai">What Claude does</dt><dd>Picks one tool for each part: website, server, database, sign-in and hosting. Each pick comes with a reason and one backup.</dd></div><div><dt class="c-you">What you do</dt><dd>Say yes, or name something you would rather use.</dd></div><div><dt>What you end up with</dt><dd>One clear choice for each part.</dd></div></dl>
+<dl><div><dt class="c-ai">What your AI does</dt><dd>Picks one tool for each part: website, server, database, sign-in and hosting. Each pick comes with a reason and one backup.</dd></div><div><dt class="c-you">What you do</dt><dd>Say yes, or name something you would rather use.</dd></div><div><dt>What you end up with</dt><dd>One clear choice for each part.</dd></div></dl>
 <button class="go yes" data-next="2">Say yes and go on</button></div>
 <div class="phase" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="-1">
 <h3>3. Tools</h3>
-<dl><div><dt class="c-ai">What Claude does</dt><dd>Lists the skills and MCP servers that would help, which ones you already have, and what to do without the rest.</dd></div><div><dt class="c-you">What you do</dt><dd>Say yes before anything is installed.</dd></div><div><dt>What you end up with</dt><dd>A table: installed, missing or optional.</dd></div></dl>
+<dl><div><dt class="c-ai">What your AI does</dt><dd>Lists the skills and MCP servers that would help, which ones you already have, and what to do without the rest.</dd></div><div><dt class="c-you">What you do</dt><dd>Say yes before anything is installed.</dd></div><div><dt>What you end up with</dt><dd>A table: installed, missing or optional.</dd></div></dl>
 <button class="go yes" data-next="3">Say yes and go on</button></div>
 <div class="phase" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="-1">
 <h3>4. Design</h3>
-<dl><div><dt class="c-ai">What Claude does</dt><dd>Draws how the parts connect. Decides who may see which data, where limits and caching go, and where secret keys live.</dd></div><div><dt class="c-you">What you do</dt><dd>Nothing yet. You will see it all in the plan.</dd></div><div><dt>What you end up with</dt><dd>A diagram, the data tables and the access rules.</dd></div></dl>
+<dl><div><dt class="c-ai">What your AI does</dt><dd>Draws how the parts connect. Decides who may see which data, where limits and caching go, and where secret keys live.</dd></div><div><dt class="c-you">What you do</dt><dd>Nothing yet. You will see it all in the plan.</dd></div><div><dt>What you end up with</dt><dd>A diagram, the data tables and the access rules.</dd></div></dl>
 <button class="go" data-next="4">Next phase</button></div>
 <div class="phase" role="tabpanel" id="p5" aria-labelledby="t5" tabindex="-1">
 <h3>5. Plan</h3>
-<dl><div><dt class="c-ai">What Claude does</dt><dd>Splits the work into small pieces, each with the check that will prove it. Then it checks the plan against itself.</dd></div><div><dt class="c-you">What you do</dt><dd>Read the plan. It opens with the choices waiting for your OK, and shows what it will cost.</dd></div><div><dt>What you end up with</dt><dd>The full plan, in one file in your project.</dd></div></dl>
+<dl><div><dt class="c-ai">What your AI does</dt><dd>Splits the work into small pieces, each with the check that will prove it. Then it checks the plan against itself.</dd></div><div><dt class="c-you">What you do</dt><dd>Read the plan. It opens with the choices waiting for your OK, and shows what it will cost.</dd></div><div><dt>What you end up with</dt><dd>The full plan, in one file in your project.</dd></div></dl>
 <button class="go yes" data-next="5">Say yes and go on</button></div>
 <div class="phase" role="tabpanel" id="p6" aria-labelledby="t6" tabindex="-1">
 <h3>6. Build</h3>
-<dl><div><dt class="c-ai">What Claude does</dt><dd>Builds one small piece at a time. Each is tested, scanned and reviewed before the next one starts.</dd></div><div><dt class="c-you">What you do</dt><dd>Try what was built. Say yes after each build phase.</dd></div><div><dt>What you end up with</dt><dd>Working pieces, starting with a first version for a few real people to try.</dd></div></dl>
+<dl><div><dt class="c-ai">What your AI does</dt><dd>Builds one small piece at a time. Each is tested, scanned and reviewed before the next one starts.</dd></div><div><dt class="c-you">What you do</dt><dd>Try what was built. Say yes after each build phase.</dd></div><div><dt>What you end up with</dt><dd>Working pieces, starting with a first version for a few real people to try.</dd></div></dl>
 <button class="go yes" data-next="6">Say yes and go on</button></div>
 <div class="phase" role="tabpanel" id="p7" aria-labelledby="t7" tabindex="-1">
 <h3>7. Launch check</h3>
-<dl><div><dt class="c-ai">What Claude does</dt><dd>Goes through the launch checklist and writes down what it ran and what it saw for every line.</dd></div><div><dt class="c-you">What you do</dt><dd>Decide whether to go live. If something failed, you hear about it first.</dd></div><div><dt>What you end up with</dt><dd>A checklist backed by evidence.</dd></div></dl>
+<dl><div><dt class="c-ai">What your AI does</dt><dd>Goes through the launch checklist and writes down what it ran and what it saw for every line.</dd></div><div><dt class="c-you">What you do</dt><dd>Decide whether to go live. If something failed, you hear about it first.</dd></div><div><dt>What you end up with</dt><dd>A checklist backed by evidence.</dd></div></dl>
 <button class="go yes" data-next="7">Say yes and go on</button></div>
 <div class="phase" role="tabpanel" id="p8" aria-labelledby="t8" tabindex="-1">
 <h3>8. Go live</h3>
-<dl><div><dt class="c-ai">What Claude does</dt><dd>Gets the undo step ready, puts the app online, then tries it on the real site.</dd></div><div><dt class="c-you">What you do</dt><dd>Say “deploy”. You say it again for every release.</dd></div><div><dt>What you end up with</dt><dd>A live app, with alerts, backups and a list of what is next.</dd></div></dl>
+<dl><div><dt class="c-ai">What your AI does</dt><dd>Gets the undo step ready, puts the app online, then tries it on the real site.</dd></div><div><dt class="c-you">What you do</dt><dd>Say “deploy”. You say it again for every release.</dd></div><div><dt>What you end up with</dt><dd>A live app, with alerts, backups and a list of what is next.</dd></div></dl>
 <button class="go yes" data-next="0">Start again</button></div>
 </section>
 
 <section class="part wrap split" id="install" aria-labelledby="h-install">
-<div><h2 id="h-install">Install it</h2><p class="lead">You need Claude Code, in the desktop app or a terminal. You do this once per computer.</p></div>
+<div><h2 id="h-install">Install it</h2><p class="lead">You do this once per computer. Pick your AI tool, and the steps will match it.</p>
+<fieldset class="pick"><legend class="sr">Your AI tool</legend><label><input type="radio" name="tool" value=".claude" checked> Claude Code</label><label><input type="radio" name="tool" value=".agents"> Codex, Cursor, Gemini, Copilot, Antigravity or OpenCode</label></fieldset>
+<p class="lead">Cursor and OpenCode read both folders. Install it in only one, or you will see it twice.</p></div>
 <ol class="steps">
-<li><h3>Ask Claude to do it</h3><p>The easy way. Paste this into a Claude Code session.</p><div class="copy"><pre id="ask" tabindex="0"><code>Get https://github.com/Heatnervana/project-orchestrator and copy its inner project-orchestrator folder into my personal Claude skills folder. Show me what you will do first.</code></pre><button data-copy="ask" aria-label="Copy the install request">Copy</button></div>
+<li><h3>Ask your AI to do it</h3><p>The easy way. Paste this into a session.</p><div class="copy"><pre id="ask" tabindex="0"><code>Get https://github.com/Heatnervana/project-orchestrator and copy its inner project-orchestrator folder into my ~/.claude/skills folder. Show me what you will do first.</code></pre><button data-copy="ask" aria-label="Copy the install request">Copy</button></div>
 <details><summary>Or install it by hand on Windows</summary><p>In PowerShell. You need Git.</p><div class="copy"><pre id="ps" tabindex="0"><code>git clone https://github.com/Heatnervana/project-orchestrator
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force project-orchestrator\project-orchestrator "$HOME\.claude\skills\"</code></pre><button data-copy="ps" aria-label="Copy the Windows commands">Copy</button></div></details>
 <details><summary>Or install it by hand on Mac or Linux</summary><p>In a terminal. You need Git.</p><div class="copy"><pre id="sh" tabindex="0"><code>git clone https://github.com/Heatnervana/project-orchestrator
 mkdir -p ~/.claude/skills
 cp -R project-orchestrator/project-orchestrator ~/.claude/skills/</code></pre><button data-copy="sh" aria-label="Copy the Mac and Linux commands">Copy</button></div></details></li>
-<li><h3>Start a new session</h3><p>Claude looks for skills when a session starts. Ask “Do you have the project-orchestrator skill?” to be sure.</p></li>
-<li><h3>Open an empty folder and say your idea</h3><p>Use one folder for each project. The plan is saved there, so you can close Claude and come back later.</p></li>
+<li><h3>Start a new session</h3><p>Your AI looks for skills when a session starts. Ask “Do you have the project-orchestrator skill?” to be sure.</p></li>
+<li><h3>Open an empty folder and say your idea</h3><p>Use one folder for each project. The plan is saved there, so you can close it and come back later, even with a different AI tool.</p></li>
 </ol>
 </section>
 
+<section class="part wrap" id="tools" aria-labelledby="h-tools">
+<h2 id="h-tools">Where it works</h2><p>The skill is one folder of plain text and small scripts, in a format all of these tools read. The plan lives in your project, so two people can use different tools on the same app.</p>
+<table><thead><tr><th scope="col">AI tool</th><th scope="col">How to call it</th><th scope="col">Tested?</th></tr></thead><tbody>
+<tr><th scope="row">Claude Code</th><td><code>/project-orchestrator</code></td><td>Tested. Earlier versions planned projects, reviewed code and built a small trial app.</td></tr>
+<tr><th scope="row">Codex</th><td><code>$project-orchestrator</code></td><td>Tested. This version planned a small website and chose the right Codex setup.</td></tr>
+<tr><th scope="row">Cursor</th><td><code>/project-orchestrator</code></td><td>Set up from its docs. Not run yet.</td></tr>
+<tr><th scope="row">Gemini CLI</th><td>Ask for it by name, then approve it</td><td>Set up from its docs. Not run yet.</td></tr>
+<tr><th scope="row">Antigravity</th><td><code>/project-orchestrator</code></td><td>Skill folder taken from its docs. Not run yet.</td></tr>
+<tr><th scope="row">GitHub Copilot</th><td>Ask for it by name</td><td>Set up from its docs. Not run yet.</td></tr>
+<tr><th scope="row">OpenCode</th><td>Ask for it by name</td><td>Set up from its docs. Not run yet.</td></tr>
+</tbody></table>
+<p class="lead" style="margin-top:1.500rem">In a chat app that cannot open files, such as ChatGPT or Gemini on the web, it can only help you plan. Paste in <code>SKILL.md</code> and describe your idea.</p>
+</section>
+
 <section class="part wrap" id="use" aria-labelledby="h-use">
-<h2 id="h-use">What to say to it</h2><p>There are no commands to learn. Say it your own way. These are just examples.</p>
+<h2 id="h-use">What to say to it</h2><p>Describe what you want in your own words. These are just examples. If your AI doesn't pick up the skill by itself, call it by name first.</p>
 <ul class="said"><li><q>I want to build a booking app for a nail salon. Plan it for me.</q><span>A full plan, with your choices at the top. This is the usual way to start.</span></li><li><q>What tech stack should I use for an online shop?</q><span>One pick for each part, with the reason. Good when you only need that answer.</span></li><li><q>Plan it, and don't ask me questions.</q><span>It makes its best guesses, lists them, and marks what still needs your OK.</span></li><li><q>I want to run it on my own computer first.</q><span>The same plan without the hosting. You can add that later.</span></li><li><q>Is my app safe to launch?</q><span>A report on an app you already have. It changes none of your files.</span></li><li><q>Let's carry on with my project.</q><span>It opens the plan file and picks up where you stopped, even in a new session.</span></li></ul>
 </section>
 
 <section class="part wrap" aria-labelledby="h-loop">
 <h2 id="h-loop">How each piece gets built</h2><p>In phase 6, every piece goes through the same eight steps. The next one starts only when they are finished.</p>
-<ol class="loop"><li><h3>Agree on one piece</h3><span class="who c-you">You and Claude</span><p>Something a person can do, such as “a customer can book a time”.</p></li><li><h3>Read the real code</h3><span class="who c-ai">Claude</span><p>It looks up how a library works instead of guessing.</p></li><li><h3>Write a check that fails</h3><span class="who c-ai">Claude</span><p>It has to fail first, because the feature is not there yet.</p></li><li><h3>Build until it passes</h3><span class="who c-ai">Claude</span><p>And change nothing outside that piece.</p></li><li><h3>Tidy up</h3><span class="who c-ai">Claude</span><p>Keep one version of each thing, with clear names.</p></li><li><h3>Scan it</h3><span class="who c-ck">Automatic check</span><p>Look for leaked keys, unsafe code and packages with known problems.</p></li><li><h3>Have it reviewed</h3><span class="who c-ai">Claude</span><p>By a fresh reviewer that did not write it. Risky pieces get three.</p></li><li><h3>Push it</h3><span class="who c-ck">Automatic check</span><p>The automatic tests must pass on a clean machine. That is “done”, not “live”.</p></li></ol>
+<ol class="loop"><li><h3>Agree on one piece</h3><span class="who c-you">You and your AI</span><p>Something a person can do, such as “a customer can book a time”.</p></li><li><h3>Read the real code</h3><span class="who c-ai">Your AI</span><p>It looks up how a library works instead of guessing.</p></li><li><h3>Write a check that fails</h3><span class="who c-ai">Your AI</span><p>It has to fail first, because the feature is not there yet.</p></li><li><h3>Build until it passes</h3><span class="who c-ai">Your AI</span><p>And change nothing outside that piece.</p></li><li><h3>Tidy up</h3><span class="who c-ai">Your AI</span><p>Keep one version of each thing, with clear names.</p></li><li><h3>Scan it</h3><span class="who c-ck">Automatic check</span><p>Look for leaked keys, unsafe code and packages with known problems.</p></li><li><h3>Have it reviewed</h3><span class="who c-ai">Your AI</span><p>By a fresh reviewer that did not write it. Risky pieces get three.</p></li><li><h3>Push it</h3><span class="who c-ck">Automatic check</span><p>The automatic tests must pass on a clean machine. That is “done”, not “live”.</p></li></ol>
 </section>
 
 <section class="tint" id="checks" aria-labelledby="h-gate"><div class="wrap">
@@ -202,7 +220,7 @@ cp -R project-orchestrator/project-orchestrator ~/.claude/skills/</code></pre><b
 </section>
 
 <section class="part wrap two">
-<div><h2>What always waits for you</h2><p class="lead">Claude is told to ask before:</p>
+<div><h2>What always waits for you</h2><p class="lead">Your AI is told to ask before:</p>
 <ul class="plain"><li>Installing anything or connecting a new tool</li><li>Creating an account</li><li>Spending money</li><li>Putting anything online, or changing your web address settings</li><li>Changing a database in a way that could lose data</li></ul>
 <p class="lead">You type passwords and secret keys in yourself. Never paste them into the chat.</p></div>
 <div><h2>Nice to have</h2><p class="lead">The plan works without these. They make the checks stronger.</p>
@@ -213,13 +231,13 @@ cp -R project-orchestrator/project-orchestrator ~/.claude/skills/</code></pre><b
 <div><h2 id="h-test">What has been tested, and what hasn't</h2></div>
 <div>
 <p>In 15 sample code changes, its reviewer caught all 12 bugs planted there, with no false alarms. For a sample project, the database it designed passed all 35 access checks.</p>
-<p class="lead">Those tests are small, and one review rule was improved using the same samples. This version has not yet built a full app or put one online. Start with something small, and get expert help for payments, health data or apps for children.</p>
+<p class="lead">Those tests are small, and one review rule was improved using the same samples. They were done with Claude. This version has not yet built a full app or put one online, in any tool. Start with something small, and get expert help for payments, health data or apps for children.</p>
 </div>
 </section>
 </main>
 <footer><div class="wrap">
 <p>Parts of this skill come from the <a href="https://github.com/brewed-ops/agentic-framework-kit">BrewedOps Agentic Framework kit</a> by Kenneth Villar (MIT licence). Its review rules were adapted from <a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a> (Apache 2.0).</p>
-<p>This is a separate project. Neither of them, nor Anthropic, made or endorsed it.</p>
+<p>This is a separate project. None of them, and none of the AI tool makers named here, made or endorsed it.</p>
 </div></footer>
 <script>
 (function(){
@@ -231,6 +249,9 @@ cp -R project-orchestrator/project-orchestrator ~/.claude/skills/</code></pre><b
  tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i,'click')});
   t.addEventListener('keydown',function(e){var k={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:7}[e.key];if(k===undefined)return;e.preventDefault();show((k+8)%8,'tab')})});
  document.querySelectorAll('[data-next]').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.next,'panel')})});
+ var pick=[].slice.call(document.querySelectorAll('[name=tool]')),texts=['ask','ps','sh'].map(function(id){var c=document.querySelector('#'+id+' code');return [c,c.textContent]});
+ function choose(){var f=pick.filter(function(r){return r.checked})[0].value;texts.forEach(function(t){t[0].textContent=t[1].split('.claude').join(f)})}
+ pick.forEach(function(r){r.addEventListener('change',choose)});choose();
  show(0);
  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
   var el=document.getElementById(b.dataset.copy),text=el.textContent;

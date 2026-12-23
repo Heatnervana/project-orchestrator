@@ -1,8 +1,8 @@
 # Skills, MCPs and tools per layer
 
-First look at what this session has: the available skills list, connected MCP tools, and command-line tools (`git`, `gh`, `node`, `php`, `composer`, `docker`, `uv`, `specify`, `k6`, `gitleaks`, `pwsh`, `claude`). For PHP with Postgres, run `php -m` and look for `pdo_pgsql`: it is often present but switched off in `php.ini`, and Laravel cannot connect without it. Never call something installed without seeing it.
+First look at what this session has: the available skills list, connected MCP tools, and command-line tools (`git`, `gh`, `node`, `php`, `composer`, `docker`, `uv`, `specify`, `k6`, `gitleaks`, `pwsh`). For PHP with Postgres, run `php -m` and look for `pdo_pgsql`: it is often present but switched off in `php.ini`, and Laravel cannot connect without it. Never call something installed without seeing it.
 
-Skill names below are examples. Match on the job: any installed skill that does it will do. If none is installed, search the plugin or skill catalogue if the session has one; otherwise use the guide in this folder.
+Skill names below are examples, and many exist only for some AI tools. Match on the job: any installed skill that does it will do. If none is installed, search the plugin or skill catalogue if the session has one; otherwise use the guide in this folder.
 
 | Layer | Job | Example skills | MCP | Without them |
 |---|---|---|---|---|
@@ -31,13 +31,14 @@ Show the command, say what it does, and wait for a yes.
 **Spec Kit** (for big features only; needs Python 3.11+ and uv or pipx)
 ```
 uv tool install specify-cli
-specify init my-project --integration claude
+specify init my-project --integration <key>
 ```
-- Existing folder: `specify init --here --integration claude`.
+- The key for each AI tool is in `ai-tools.md`.
+- Existing folder: `specify init --here --integration <key>`.
 - Windows: its scripts need PowerShell 7 (`pwsh`). Without it, add `--script py`.
-- If it stops with "claude not found" (common with the desktop app), add `--ignore-agent-tools`. The project still gets every `/speckit-` skill.
-- Older articles show `--ai claude`; current docs use `--integration claude`.
-- In Claude Code, run in order: `/speckit-constitution` (once), `/speckit-specify`, `/speckit-clarify`, `/speckit-plan`, `/speckit-tasks`, `/speckit-analyze`, `/speckit-implement`, `/speckit-converge`. See `build-loop.md`. Put the non-negotiables (test-first, RLS, no client secrets) in the constitution so every later step inherits them.
+- If it stops because it cannot find the AI tool (common with desktop apps), add `--ignore-agent-tools`. The project still gets every `/speckit-` skill.
+- Older articles show `--ai`; current docs use `--integration`.
+- Run in order (in Codex, start each with `$` instead of `/`): `/speckit-constitution` (once), `/speckit-specify`, `/speckit-clarify`, `/speckit-plan`, `/speckit-tasks`, `/speckit-analyze`, `/speckit-implement`, `/speckit-converge`. See `build-loop.md`. Put the non-negotiables (test-first, RLS, no client secrets) in the constitution so every later step inherits them.
 
 **Scanners** (free, run on your computer; `scan.mjs` uses them)
 - `gitleaks`, `semgrep` and `osv-scanner`. Check each project's own install page for the current command.
@@ -52,20 +53,13 @@ composer require laravel/boost --dev
 php artisan boost:install
 ```
 
-**Cloudflare security audit** (needs Node 18+, git and sub-agents)
-- Clone `https://github.com/cloudflare/security-audit-skill`, read it, then copy `skills/security-audit` into `~/.claude/skills/`. Start a new session.
+**Cloudflare security audit** (needs Node 18+, git and a tool with helper agents)
+- Clone `https://github.com/cloudflare/security-audit-skill`, read it, then copy `skills/security-audit` into your tool's skills folder (`ai-tools.md`). Start a new session.
 - Ask in plain words: "security audit this codebase at medium effort".
 - **Tell the person the cost first.** Its README measured a full audit of a medium repository at about 1 to 2.5 hours and $17 to $51, and a small one at 20 to 40 minutes. Its six-phase mode costs several times more.
 - Findings are claims from reading code, not proof. Confirm each before fixing. Audit only code they own or may test.
 
-**MCP servers.** In the desktop or web app, use the connectors screen. In a terminal:
-```
-claude mcp add --scope project --transport http <name> <url>
-```
-If `claude` is not on the PATH, put the server in `.mcp.json` in the project folder:
-```json
-{ "mcpServers": { "<name>": { "type": "http", "url": "<url>" } } }
-```
+**MCP servers.** How to add one depends on the AI tool: see `ai-tools.md`.
 
 | MCP | URL |
 |---|---|
